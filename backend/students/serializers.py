@@ -57,8 +57,12 @@ class StudentSerializer(serializers.ModelSerializer):
     def validate_department(self, value):
 
         if not value.is_active:
+
+            if self.instance and self.instance.department_id == value.id:
+                return value
+
             raise serializers.ValidationError(
-                "Students can only be assigned to active departments."
+                "Students can only be assigned or transferred to active departments."
             )
 
         return value

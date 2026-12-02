@@ -1,11 +1,12 @@
 from rest_framework import viewsets
 from rest_framework.filters import SearchFilter
 from django_filters.rest_framework import DjangoFilterBackend
+from django_filters import rest_framework as filters
+
 from .models import Student
 from .serializers import StudentSerializer
 
 
-from django_filters import rest_framework as filters
 
 
 class StudentFilter(filters.FilterSet):
