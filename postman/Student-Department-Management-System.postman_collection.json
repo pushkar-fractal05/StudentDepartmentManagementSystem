@@ -1,0 +1,333 @@
+{
+  "info": {
+    "_postman_id": "c1925f2d-e475-4ff5-8af1-f0a0898d725a",
+    "name": "Student & Department Management System",
+    "description": "CRUD, search, filters, validation failures, department relationships, and dashboard summary for the local API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000/api"
+    },
+    {
+      "key": "departmentId",
+      "value": ""
+    },
+    {
+      "key": "studentId",
+      "value": ""
+    },
+    {
+      "key": "runId",
+      "value": ""
+    },
+    {
+      "key": "searchTerm",
+      "value": "Computer"
+    }
+  ],
+  "item": [
+    {
+      "name": "Departments",
+      "item": [
+        {
+          "name": "List departments",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/departments/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Returns departments', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.json()).to.be.an('array');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Search departments",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/departments/?search={{searchTerm}}"
+          }
+        },
+        {
+          "name": "List active departments",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/departments/?is_active=true"
+          }
+        },
+        {
+          "name": "Create department",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "pm.collectionVariables.set('runId', Date.now().toString().slice(-8));"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Department is created', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "    const department = pm.response.json();",
+                  "    pm.collectionVariables.set('departmentId', department.id);",
+                  "    pm.expect(department.department_code).to.eql(('PM' + pm.collectionVariables.get('runId')).toUpperCase());",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"department_name\": \"Postman Department {{runId}}\",\n  \"department_code\": \"PM{{runId}}\",\n  \"description\": \"Created by the Postman acceptance collection\",\n  \"hod_name\": \"Postman Test\",\n  \"email\": \"department-{{runId}}@example.com\",\n  \"contact_number\": \"0123456789\",\n  \"established_date\": \"2020-01-01\",\n  \"is_active\": true\n}"
+            },
+            "url": "{{baseUrl}}/departments/"
+          }
+        },
+        {
+          "name": "Retrieve department",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/departments/{{departmentId}}/"
+          }
+        },
+        {
+          "name": "Replace department",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"department_name\": \"Postman Updated {{runId}}\",\n  \"department_code\": \"PU{{runId}}\",\n  \"description\": \"Updated by Postman\",\n  \"hod_name\": \"Postman Test\",\n  \"email\": \"updated-{{runId}}@example.com\",\n  \"contact_number\": \"0123456789\",\n  \"established_date\": \"2020-01-01\",\n  \"is_active\": true\n}"
+            },
+            "url": "{{baseUrl}}/departments/{{departmentId}}/"
+          }
+        },
+        {
+          "name": "Partially update department",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Partially updated by Postman\"\n}"
+            },
+            "url": "{{baseUrl}}/departments/{{departmentId}}/"
+          }
+        },
+        {
+          "name": "List students in department",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/departments/{{departmentId}}/students/"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Students",
+      "item": [
+        {
+          "name": "Create student",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Student is created', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "    const student = pm.response.json();",
+                  "    pm.collectionVariables.set('studentId', student.id);",
+                  "    pm.expect(student.department).to.eql(Number(pm.collectionVariables.get('departmentId')));",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roll_number\": \"PM{{runId}}\",\n  \"first_name\": \"Postman\",\n  \"last_name\": \"Student\",\n  \"email\": \"student-{{runId}}@example.com\",\n  \"phone_number\": \"9876543210\",\n  \"date_of_birth\": \"2000-01-01\",\n  \"gender\": \"Other\",\n  \"address\": \"123 Example Street\",\n  \"admission_date\": \"2020-01-01\",\n  \"course_name\": \"Computer Science\",\n  \"percentage\": \"85.50\",\n  \"student_status\": \"Active\",\n  \"department\": {{departmentId}}\n}"
+            },
+            "url": "{{baseUrl}}/students/"
+          }
+        },
+        {
+          "name": "Search students",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/students/?search=Postman"
+          }
+        },
+        {
+          "name": "Filter students by department and status",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/students/?department={{departmentId}}&status=Active"
+          }
+        },
+        {
+          "name": "Retrieve student",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/students/{{studentId}}/"
+          }
+        },
+        {
+          "name": "Replace student",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roll_number\": \"PM{{runId}}\",\n  \"first_name\": \"Postman\",\n  \"last_name\": \"Updated\",\n  \"email\": \"student-{{runId}}@example.com\",\n  \"phone_number\": \"9876543210\",\n  \"date_of_birth\": \"2000-01-01\",\n  \"gender\": \"Other\",\n  \"address\": \"123 Example Street\",\n  \"admission_date\": \"2020-01-01\",\n  \"course_name\": \"Computer Science\",\n  \"percentage\": \"86.00\",\n  \"student_status\": \"Active\",\n  \"department\": {{departmentId}}\n}"
+            },
+            "url": "{{baseUrl}}/students/{{studentId}}/"
+          }
+        },
+        {
+          "name": "Partially update student",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"student_status\": \"Inactive\"\n}"
+            },
+            "url": "{{baseUrl}}/students/{{studentId}}/"
+          }
+        },
+        {
+          "name": "Reject invalid student input",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Invalid phone number is rejected', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "    pm.expect(pm.response.json()).to.have.property('phone_number');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roll_number\": \"BAD{{runId}}\",\n  \"first_name\": \"Invalid\",\n  \"last_name\": \"Student\",\n  \"email\": \"invalid-{{runId}}@example.com\",\n  \"phone_number\": \"123\",\n  \"date_of_birth\": \"2000-01-01\",\n  \"gender\": \"Other\",\n  \"address\": \"123 Example Street\",\n  \"admission_date\": \"2020-01-01\",\n  \"course_name\": \"Computer Science\",\n  \"percentage\": \"50.00\",\n  \"student_status\": \"Active\",\n  \"department\": {{departmentId}}\n}"
+            },
+            "url": "{{baseUrl}}/students/"
+          }
+        },
+        {
+          "name": "Reject deleting department with student",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Department with a student is protected', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "    pm.expect(pm.response.json()).to.have.property('error');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/departments/{{departmentId}}/"
+          }
+        },
+        {
+          "name": "Delete student",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/students/{{studentId}}/"
+          }
+        },
+        {
+          "name": "Delete department",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/departments/{{departmentId}}/"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Get dashboard summary",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/dashboard/summary/"
+          }
+        }
+      ]
+    }
+  ]
+}
