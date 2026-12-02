@@ -4,21 +4,52 @@ The backend owns the `Department` and `Student` models, validation, REST API, mi
 
 ## MySQL setup
 
-Create the database and a MySQL user with access to it:
+Create the project database and a dedicated MySQL account. Run these statements
+in the MySQL shell as an administrator, replacing the example password with a
+strong password of your own:
 
 ```sql
-CREATE DATABASE student_management_db CHARACTER SET utf8mb4;
+CREATE DATABASE student_management_db
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+CREATE USER 'student_admin'@'localhost'
+IDENTIFIED BY 'replace-with-a-strong-password';
+
+GRANT ALL PRIVILEGES ON student_management_db.*
+TO 'student_admin'@'localhost';
+
+FLUSH PRIVILEGES;
+SHOW DATABASES;
+EXIT;
 ```
 
-Set these variables in the ignored `backend/.env` file. Do not commit credentials:
+Test that the account can connect and select the database:
+
+```bash
+mysql -u student_admin -p
+```
+
+Enter the password you chose, then run:
+
+```sql
+USE student_management_db;
+EXIT;
+```
+
+Create `backend/.env` with the following settings, using that same password.
+This file is ignored by Git; never push it to GitHub:
 
 ```dotenv
 DB_NAME=student_management_db
-DB_USER=your_mysql_user
-DB_PASSWORD=your_mysql_password
-DB_HOST=127.0.0.1
+DB_USER=student_admin
+DB_PASSWORD=replace-with-the-password-you-chose
+DB_HOST=localhost
 DB_PORT=3306
 ```
+
+Keep the real password only in your local `.env`, not in this README or other
+tracked files.
 
 ## Install, migrate, and run
 
