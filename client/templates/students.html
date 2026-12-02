@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<h1>Students</h1>
+
+<a href="/students/add/" class="btn">
+    Register Student
+</a>
+
+<div class="filters">
+
+    <input
+        type="text"
+        id="studentSearch"
+        placeholder="Search name or roll number"
+    >
+
+    <select id="departmentFilter">
+        <option value="">All Departments</option>
+    </select>
+
+    <select id="statusFilter">
+        <option value="">All Statuses</option>
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+        <option value="Graduated">Graduated</option>
+    </select>
+
+    <button onclick="loadStudents()">Search</button>
+
+</div>
+
+<p id="studentMessage"></p>
+
+<table>
+
+    <thead>
+        <tr>
+            <th>Roll Number</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Department</th>
+            <th>Course</th>
+            <th>Percentage</th>
+            <th>Admission Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody id="studentTable"></tbody>
+
+</table>
+
+<script src="{% static 'js/api.js' %}"></script>
+
+<script src="{% static 'js/students.js' %}"></script>
+
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<h1>Dashboard</h1>
+
+<p>Overview of your institution</p>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Total Departments</h3>
+        <h1 id="totalDepartments">0</h1>
+    </div>
+
+    <div class="card">
+        <h3>Total Students</h3>
+        <h1 id="totalStudents">0</h1>
+    </div>
+
+    <div class="card">
+        <h3>Active Students</h3>
+        <h1 id="activeStudents">0</h1>
+    </div>
+
+    <div class="card">
+        <h3>Inactive Students</h3>
+        <h1 id="inactiveStudents">0</h1>
+    </div>
+
+</div>
+
+
+<h2>Department-wise Student Count</h2>
+
+<table>
+
+    <thead>
+        <tr>
+            <th>Department</th>
+            <th>Code</th>
+            <th>Students</th>
+        </tr>
+    </thead>
+
+    <tbody id="departmentCounts">
+
+    </tbody>
+
+</table>
+
+
+<script src="{% static 'js/api.js' %}"></script>
+
+<script src="{% static 'js/dashboard.js' %}"></script>
+
+{% endblock %}

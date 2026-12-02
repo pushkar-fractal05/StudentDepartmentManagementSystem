@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<h1 id="studentHeading">Student Registration</h1>
+
+<form id="studentForm">
+
+    <label>Roll Number</label>
+    <input type="text" name="roll_number" required>
+
+    <label>First Name</label>
+    <input type="text" name="first_name" required>
+
+    <label>Last Name</label>
+    <input type="text" name="last_name" required>
+
+    <label>Email</label>
+    <input type="email" name="email" required>
+
+    <label>Phone Number</label>
+    <input type="text" name="phone_number"
+           pattern="[0-9]{10}" required>
+
+    <label>Date of Birth</label>
+    <input type="date" name="date_of_birth" required>
+
+    <label>Gender</label>
+
+    <select name="gender" required>
+        <option value="">Select Gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+    </select>
+
+    <label>Address</label>
+    <textarea name="address" required></textarea>
+
+    <label>Admission Date</label>
+    <input type="date" name="admission_date" required>
+
+    <label>Course Name</label>
+    <input type="text" name="course_name" required>
+
+    <label>Percentage</label>
+    <input type="number" name="percentage"
+           min="0" max="100" step="0.01" required>
+
+    <label>Student Status</label>
+
+    <select name="student_status">
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+        <option value="Graduated">Graduated</option>
+    </select>
+
+    <label>Department</label>
+
+    <select name="department" id="departmentDropdown" required>
+        <option value="">Select Department</option>
+    </select>
+
+    <p id="departmentNotice"></p>
+
+    <button type="submit" class="btn">
+        Save Student
+    </button>
+
+    <a href="/students/">Cancel</a>
+
+</form>
+
+<div id="formMessage"></div>
+
+<script>
+    const STUDENT_ID = JSON.parse("{{ student_id|default:'null' }}");
+</script>
+
+<script src="{% static 'js/api.js' %}"></script>
+
+<script src="{% static 'js/student-form.js' %}"></script>
+
+{% endblock %}

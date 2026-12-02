@@ -1,0 +1,64 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Management System</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+
+            <h2>EduManage</h2>
+
+            <p>Administration Portal</p>
+
+            <nav>
+
+                <a href="/">Dashboard</a>
+
+                <a href="/departments/">Departments</a>
+
+                <a href="/students/">Students</a>
+
+                <a href="/students/add/">Register Student</a>
+
+                <a href="/departments/add/">Add Department</a>
+
+            </nav>
+
+        </aside>
+
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <h2>Student & Department Management</h2>
+            </header>
+
+            <section class="content">
+
+                {% block content %}
+                {% endblock %}
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

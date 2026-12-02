@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<h1 id="departmentHeading">Add Department</h1>
+
+<form id="departmentForm" data-department-id="{{ department_id|default:'' }}">
+
+    <label>Department Name</label>
+    <input type="text" name="department_name" required>
+
+    <label>Department Code</label>
+    <input type="text" name="department_code" required>
+
+    <label>Description</label>
+    <textarea name="description"></textarea>
+
+    <label>HOD Name</label>
+    <input type="text" name="hod_name" required>
+
+    <label>Email</label>
+    <input type="email" name="email" required>
+
+    <label>Contact Number</label>
+    <input type="text" name="contact_number"
+           pattern="[0-9]{10}" required>
+
+    <label>Established Date</label>
+    <input type="date" name="established_date" required>
+
+    <label>Department Status</label>
+
+    <select name="is_active">
+        <option value="true">Active</option>
+        <option value="false">Inactive</option>
+    </select>
+
+    <button type="submit" class="btn">
+        Save Department
+    </button>
+
+    <a href="/departments/">Cancel</a>
+
+</form>
+
+<div id="formMessage"></div>
+
+<script>
+    const DEPARTMENT_ID = document.getElementById('departmentForm').dataset.departmentId || null;
+</script>
+
+<script src="{% static 'js/api.js' %}"></script>
+
+<script src="{% static 'js/department-form.js' %}"></script>
+
+{% endblock %}

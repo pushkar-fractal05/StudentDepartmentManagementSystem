@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<h1>Departments</h1>
+
+<a href="/departments/add/" class="btn">
+    Add Department
+</a>
+
+<div class="search-box">
+
+    <input
+        type="text"
+        id="departmentSearch"
+        placeholder="Search department name or code"
+    >
+
+    <button onclick="loadDepartments()">
+        Search
+    </button>
+
+</div>
+
+<p id="departmentMessage"></p>
+
+<table>
+
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Code</th>
+            <th>HOD</th>
+            <th>Email</th>
+            <th>Contact</th>
+            <th>Students</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody id="departmentTable"></tbody>
+
+</table>
+
+<script src="{% static 'js/api.js' %}"></script>
+
+<script src="{% static 'js/departments.js' %}"></script>
+
+{% endblock %}
