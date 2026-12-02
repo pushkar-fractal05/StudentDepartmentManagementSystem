@@ -3,18 +3,43 @@ async function loadDepartments() {
     const search = document.getElementById(
         "departmentSearch"
     ).value;
+    const active = document.getElementById(
+        "departmentActiveFilter"
+    ).value;
+    const table = document.getElementById("departmentTable");
+    const params = new URLSearchParams();
+
+    if (search) params.set("search", search);
+    if (active) params.set("is_active", active);
+
+    table.replaceChildren();
+
+    const loadingRow = document.createElement("tr");
+    const loadingCell = document.createElement("td");
+    loadingCell.colSpan = 8;
+    loadingCell.textContent = "Loading departments...";
+    loadingRow.appendChild(loadingCell);
+    table.appendChild(loadingRow);
 
     try {
 
-        const data = await apiRequest(
-            `/departments/?search=${encodeURIComponent(search)}`
-        );
-
-        const table = document.getElementById(
-            "departmentTable"
+        const data = getListResults(
+            await apiRequest(
+                `/departments/?${params.toString()}`
+            )
         );
 
         table.replaceChildren();
+
+        if (data.length === 0) {
+            const emptyRow = document.createElement("tr");
+            const emptyCell = document.createElement("td");
+            emptyCell.colSpan = 8;
+            emptyCell.textContent = "No departments found.";
+            emptyRow.appendChild(emptyCell);
+            table.appendChild(emptyRow);
+            return;
+        }
 
         data.forEach(department => {
 
@@ -76,9 +101,18 @@ async function loadDepartments() {
 
     } catch (error) {
 
+        table.replaceChildren();
+
+        const errorRow = document.createElement("tr");
+        const errorCell = document.createElement("td");
+        errorCell.colSpan = 8;
+        errorCell.textContent = "Unable to load departments.";
+        errorRow.appendChild(errorCell);
+        table.appendChild(errorRow);
+
         showMessage(
             "departmentMessage",
-            "Unable to load departments.",
+            "Unable to load departments. Check the API connection and try again.",
             false
         );
 
@@ -101,7 +135,7 @@ async function deleteDepartment(id) {
             "Department deleted successfully."
         );
 
-        loadDepartments();
+        await loadDepartments();
 
     } catch (error) {
 

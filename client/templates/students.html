@@ -2,59 +2,71 @@
 
 {% load static %}
 
+{% block title %}Students{% endblock %}
+
 {% block content %}
 
-<h1>Students</h1>
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">Your campus</span>
+        <h1>Students</h1>
+        <p>Find a student, review their details, or update their enrolment.</p>
+    </div>
+    <a href="/students/add/" class="button">Add a student <span aria-hidden="true">+</span></a>
+</div>
 
-<a href="/students/add/" class="btn">
-    Register Student
-</a>
-
-<div class="filters">
+<div class="search-panel">
 
     <input
         type="text"
         id="studentSearch"
-        placeholder="Search name or roll number"
+        aria-label="Search student name or roll number"
+        placeholder="Find a student by name or roll number..."
     >
 
-    <select id="departmentFilter">
+    <select id="departmentFilter" aria-label="Filter by department">
         <option value="">All Departments</option>
     </select>
 
-    <select id="statusFilter">
+    <select id="statusFilter" aria-label="Filter by student status">
         <option value="">All Statuses</option>
         <option value="Active">Active</option>
         <option value="Inactive">Inactive</option>
         <option value="Graduated">Graduated</option>
     </select>
 
-    <button onclick="loadStudents()">Search</button>
+    <button type="button" class="button" onclick="loadStudents()">Apply filters</button>
 
 </div>
 
-<p id="studentMessage"></p>
+<p id="studentMessage" class="message" role="status" aria-live="polite"></p>
 
-<table>
+<div class="table-panel">
+    <div class="table-scroll">
+        <table>
 
-    <thead>
-        <tr>
-            <th>Roll Number</th>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Phone</th>
-            <th>Department</th>
-            <th>Course</th>
-            <th>Percentage</th>
-            <th>Admission Date</th>
-            <th>Status</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Roll number</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Department</th>
+                    <th>Course</th>
+                    <th>Percentage</th>
+                    <th>Admission date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
 
-    <tbody id="studentTable"></tbody>
+            <tbody id="studentTable">
+                <tr><td colspan="10" class="empty-state">Loading students...</td></tr>
+            </tbody>
 
-</table>
+        </table>
+    </div>
+</div>
 
 <script src="{% static 'js/api.js' %}"></script>
 

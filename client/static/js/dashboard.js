@@ -29,6 +29,17 @@ async function loadDashboard() {
 
         table.replaceChildren();
 
+        if (data.department_counts.length === 0) {
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+            cell.colSpan = 3;
+            cell.className = "empty-state";
+            cell.textContent = "No departments yet. Add one to get started.";
+            row.appendChild(cell);
+            table.appendChild(row);
+            return;
+        }
+
         data.department_counts.forEach(department => {
 
             const row = document.createElement("tr");
@@ -53,11 +64,8 @@ async function loadDashboard() {
 
     } catch (error) {
 
-        showMessage(
-            "departmentCounts",
-            "Unable to load dashboard information.",
-            false
-        );
+        document.getElementById("departmentCounts").replaceChildren();
+        showMessage("dashboardMessage", "Could not load your campus overview. Check the connection and try again.", false);
 
         console.error(error);
 

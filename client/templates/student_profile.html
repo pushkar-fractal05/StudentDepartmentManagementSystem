@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}Student profile{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">Student record</span>
+        <h1>Student profile</h1>
+        <p>Personal and study details in one place.</p>
+    </div>
+    <a href="/students/" class="button button-secondary">Back to students</a>
+</div>
+
+<p id="profileMessage" class="message" role="status" aria-live="polite">
+    <span class="loading-indicator" aria-hidden="true"></span> Loading student profile...
+</p>
+
+<section id="studentProfile" hidden>
+    <div class="profile-hero">
+        <div id="profileAvatar" class="profile-avatar" aria-hidden="true"></div>
+        <div class="profile-heading">
+            <span class="eyebrow">Student profile</span>
+            <h1 id="profileName"></h1>
+            <div class="profile-meta">
+                <span id="profileRollNumber"></span>
+                <span id="profileCourse"></span>
+            </div>
+        </div>
+        <span id="profileStatus" class="status"></span>
+    </div>
+
+    <div class="profile-actions">
+        <a id="editStudentLink" href="#" class="button">Edit student</a>
+        <a href="/students/" class="button button-secondary">All students</a>
+    </div>
+
+    <div class="profile-layout">
+        <section class="profile-card" aria-labelledby="personalDetailsHeading">
+            <h2 id="personalDetailsHeading">Personal details</h2>
+            <div class="detail-grid">
+                <div>
+                    <span class="detail-label">Email address</span>
+                    <a id="profileEmail" class="detail-value" href="#"></a>
+                </div>
+                <div>
+                    <span class="detail-label">Phone number</span>
+                    <a id="profilePhone" class="detail-value" href="#"></a>
+                </div>
+                <div>
+                    <span class="detail-label">Date of birth</span>
+                    <span id="profileDateOfBirth" class="detail-value"></span>
+                </div>
+                <div>
+                    <span class="detail-label">Gender</span>
+                    <span id="profileGender" class="detail-value"></span>
+                </div>
+                <div class="form-field-full">
+                    <span class="detail-label">Home address</span>
+                    <span id="profileAddress" class="detail-value"></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="profile-card" aria-labelledby="studyDetailsHeading">
+            <h2 id="studyDetailsHeading">Study details</h2>
+            <div class="profile-department">
+                <span id="profileDepartmentMark" class="department-mark" aria-hidden="true"></span>
+                <div>
+                    <span class="detail-label">Department</span>
+                    <a id="profileDepartment" class="detail-value" href="/departments/"></a>
+                </div>
+            </div>
+            <div class="detail-grid profile-study-grid">
+                <div>
+                    <span class="detail-label">Course</span>
+                    <span id="profileCourseDetail" class="detail-value"></span>
+                </div>
+                <div>
+                    <span class="detail-label">Percentage</span>
+                    <span id="profilePercentage" class="detail-value"></span>
+                </div>
+                <div>
+                    <span class="detail-label">Admission date</span>
+                    <span id="profileAdmissionDate" class="detail-value"></span>
+                </div>
+                <div>
+                    <span class="detail-label">Record created</span>
+                    <span id="profileCreatedAt" class="detail-value"></span>
+                </div>
+            </div>
+        </section>
+    </div>
+</section>
+
+<script>
+    const STUDENT_ID = {{ student_id }};
+</script>
+<script src="{% static 'js/api.js' %}"></script>
+<script src="{% static 'js/student-profile.js' %}"></script>
+
+{% endblock %}

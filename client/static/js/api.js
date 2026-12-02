@@ -1,4 +1,7 @@
-const API_BASE = "http://127.0.0.1:8000/api";
+const API_BASE = (
+    document.querySelector('meta[name="api-base-url"]')?.content ||
+    "http://127.0.0.1:8000/api"
+).replace(/\/+$/, "");
 
 
 async function apiRequest(endpoint, method = "GET", data = null) {
@@ -65,6 +68,47 @@ function showMessage(elementId, message, success = true) {
     element.style.color = success ? "green" : "red";
 }
 
+function getListResults(response) {
+
+    if (Array.isArray(response)) {
+        return response;
+    }
+
+    if (response && Array.isArray(response.results)) {
+        return response.results;
+    }
+
+    throw new Error("Unexpected list response from server.");
+}
+
+function dateInputValue(date) {
+
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+
+function clearFormErrors(elementId) {
+
+    const messageElement = document.getElementById(elementId);
+
+    if (!messageElement) return;
+
+    messageElement.replaceChildren();
+
+    const form = messageElement.previousElementSibling;
+
+    if (!(form instanceof HTMLFormElement)) return;
+
+    form.querySelectorAll(".field-error").forEach(error => error.remove());
+    form.querySelectorAll('[aria-invalid="true"]').forEach(control => {
+        control.removeAttribute("aria-invalid");
+    });
+}
+
 
 function showErrors(elementId, errors) {
 
@@ -73,6 +117,17 @@ function showErrors(elementId, errors) {
     if (!element) return;
 
     element.replaceChildren();
+
+    const form = element.previousElementSibling instanceof HTMLFormElement
+        ? element.previousElementSibling
+        : null;
+
+    if (form) {
+        form.querySelectorAll(".field-error").forEach(error => error.remove());
+        form.querySelectorAll('[aria-invalid="true"]').forEach(control => {
+            control.removeAttribute("aria-invalid");
+        });
+    }
 
     const heading = document.createElement("p");
     heading.textContent = "Please correct the following errors:";
@@ -84,13 +139,27 @@ function showErrors(elementId, errors) {
 
         const message = Array.isArray(messages)
             ? messages.join(", ")
-            : typeof messages === "object"
+            : messages && typeof messages === "object"
                 ? JSON.stringify(messages)
                 : messages;
 
         line.textContent = `${field}: ${message}`;
 
         element.appendChild(line);
+
+        if (form) {
+            const control = Array.from(form.elements).find(
+                item => item.name === field
+            );
+
+            if (control instanceof HTMLElement) {
+                const fieldError = document.createElement("p");
+                fieldError.className = "field-error";
+                fieldError.textContent = String(message);
+                control.setAttribute("aria-invalid", "true");
+                control.insertAdjacentElement("afterend", fieldError);
+            }
+        }
 
     });
 }

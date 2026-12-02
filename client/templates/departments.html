@@ -2,51 +2,69 @@
 
 {% load static %}
 
+{% block title %}Departments{% endblock %}
+
 {% block content %}
 
-<h1>Departments</h1>
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">Your campus</span>
+        <h1>Departments</h1>
+        <p>Browse departments, see their student totals, and keep their details current.</p>
+    </div>
+    <a href="/departments/add/" class="button">Add department <span aria-hidden="true">+</span></a>
+</div>
 
-<a href="/departments/add/" class="btn">
-    Add Department
-</a>
-
-<div class="search-box">
+<div class="search-panel">
 
     <input
         type="text"
         id="departmentSearch"
-        placeholder="Search department name or code"
+        aria-label="Search department name or code"
+        placeholder="Find a department by name or code..."
     >
 
-    <button onclick="loadDepartments()">
-        Search
+    <select id="departmentActiveFilter" aria-label="Filter by department status">
+        <option value="">All departments</option>
+        <option value="true">Active only</option>
+        <option value="false">Inactive only</option>
+    </select>
+
+    <button type="button" class="button" onclick="loadDepartments()">
+        Search departments
     </button>
 
 </div>
 
-<p id="departmentMessage"></p>
+<p id="departmentMessage" class="message" role="status" aria-live="polite"></p>
 
-<table>
+<div class="table-panel">
+    <div class="table-scroll">
+        <table>
 
-    <thead>
-        <tr>
-            <th>Name</th>
-            <th>Code</th>
-            <th>HOD</th>
-            <th>Email</th>
-            <th>Contact</th>
-            <th>Students</th>
-            <th>Status</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
+            <thead>
+                <tr>
+                    <th>Department</th>
+                    <th>Code</th>
+                    <th>Head of department</th>
+                    <th>Email</th>
+                    <th>Contact</th>
+                    <th>Students</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
 
-    <tbody id="departmentTable"></tbody>
+            <tbody id="departmentTable">
+                <tr><td colspan="8" class="empty-state">Loading departments...</td></tr>
+            </tbody>
 
-</table>
+        </table>
+    </div>
+</div>
 
 <script src="{% static 'js/api.js' %}"></script>
 
-<script src="{% static 'js/departments.js' %}"></script>
+<script src="{% static 'js/department.js' %}"></script>
 
 {% endblock %}

@@ -2,50 +2,85 @@
 
 {% load static %}
 
+{% block title %}Department details{% endblock %}
+
 {% block content %}
 
-<h1 id="departmentHeading">Add Department</h1>
+<div class="form-card">
+    <div class="page-heading">
+        <div>
+            <span class="eyebrow">Department details</span>
+            <h1 id="departmentHeading">Add a department</h1>
+            <p class="form-intro">Add the details people need to find and contact this department.</p>
+        </div>
+    </div>
 
-<form id="departmentForm" data-department-id="{{ department_id|default:'' }}">
+    <form id="departmentForm" data-department-id="{{ department_id|default:'' }}">
 
-    <label>Department Name</label>
-    <input type="text" name="department_name" required>
+        <fieldset class="form-section">
+            <legend>About the department</legend>
+            <div class="form-grid">
+                <div class="form-field">
+                    <label for="departmentName">Department name</label>
+                    <input type="text" id="departmentName" name="department_name" placeholder="e.g. Computer Science" required>
+                </div>
 
-    <label>Department Code</label>
-    <input type="text" name="department_code" required>
+                <div class="form-field">
+                    <label for="departmentCode">Department code</label>
+                    <input type="text" id="departmentCode" name="department_code" placeholder="e.g. CS" required>
+                </div>
 
-    <label>Description</label>
-    <textarea name="description"></textarea>
+                <div class="form-field form-field-full">
+                    <label for="departmentDescription">Description <span class="table-secondary">Optional</span></label>
+                    <textarea id="departmentDescription" name="description" placeholder="A short introduction to this department"></textarea>
+                </div>
+            </div>
+        </fieldset>
 
-    <label>HOD Name</label>
-    <input type="text" name="hod_name" required>
+        <fieldset class="form-section">
+            <legend>Contact details</legend>
+            <div class="form-grid">
+                <div class="form-field">
+                    <label for="hodName">Head of department</label>
+                    <input type="text" id="hodName" name="hod_name" required>
+                </div>
 
-    <label>Email</label>
-    <input type="email" name="email" required>
+                <div class="form-field">
+                    <label for="departmentEmail">Email address</label>
+                    <input type="email" id="departmentEmail" name="email" placeholder="name@school.edu" required>
+                </div>
 
-    <label>Contact Number</label>
-    <input type="text" name="contact_number"
-           pattern="[0-9]{10}" required>
+                <div class="form-field">
+                    <label for="departmentContact">Contact number</label>
+                    <input type="text" id="departmentContact" name="contact_number"
+                           inputmode="numeric" pattern="[0-9]{10}" placeholder="10 digits" required>
+                </div>
 
-    <label>Established Date</label>
-    <input type="date" name="established_date" required>
+                <div class="form-field">
+                    <label for="establishedDate">Established date</label>
+                    <input type="date" id="establishedDate" name="established_date" required>
+                </div>
 
-    <label>Department Status</label>
+                <div class="form-field">
+                    <label for="departmentStatus">Department status</label>
+                    <select id="departmentStatus" name="is_active">
+                        <option value="true">Active</option>
+                        <option value="false">Inactive</option>
+                    </select>
+                </div>
+            </div>
+        </fieldset>
 
-    <select name="is_active">
-        <option value="true">Active</option>
-        <option value="false">Inactive</option>
-    </select>
+        <div class="form-actions">
+            <button type="submit" class="button">Save department</button>
+            <a href="/departments/" class="button button-secondary">Cancel</a>
+        </div>
 
-    <button type="submit" class="btn">
-        Save Department
-    </button>
+    </form>
 
-    <a href="/departments/">Cancel</a>
+    <div id="formMessage" class="message" role="alert" aria-live="polite"></div>
 
-</form>
-
-<div id="formMessage"></div>
+</div>
 
 <script>
     const DEPARTMENT_ID = document.getElementById('departmentForm').dataset.departmentId || null;

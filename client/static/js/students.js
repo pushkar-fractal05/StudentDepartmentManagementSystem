@@ -2,8 +2,8 @@ async function loadDepartmentFilters() {
 
     try {
 
-        const departments = await apiRequest(
-            "/departments/?is_active=true"
+        const departments = getListResults(
+            await apiRequest("/departments/?is_active=true")
         );
 
         const dropdown = document.getElementById(
@@ -23,7 +23,11 @@ async function loadDepartmentFilters() {
 
     } catch (error) {
 
-        console.error(error);
+        showMessage(
+            "studentMessage",
+            "Unable to load department filters. Check the API connection and try again.",
+            false
+        );
 
     }
 }
@@ -42,6 +46,7 @@ async function loadStudents() {
     const status = document.getElementById(
         "statusFilter"
     ).value;
+    const table = document.getElementById("studentTable");
 
     const params = new URLSearchParams();
 
@@ -51,25 +56,40 @@ async function loadStudents() {
 
     if (status) params.append("status", status);
 
+    table.replaceChildren();
+
+    const loadingRow = document.createElement("tr");
+    const loadingCell = document.createElement("td");
+    loadingCell.colSpan = 10;
+    loadingCell.textContent = "Loading students...";
+    loadingRow.appendChild(loadingCell);
+    table.appendChild(loadingRow);
+
     try {
 
-        const data = await apiRequest(
-            `/students/?${params.toString()}`
-        );
-
-        const table = document.getElementById(
-            "studentTable"
+        const data = getListResults(
+            await apiRequest(`/students/?${params.toString()}`)
         );
 
         table.replaceChildren();
+
+        if (data.length === 0) {
+            const emptyRow = document.createElement("tr");
+            const emptyCell = document.createElement("td");
+            emptyCell.colSpan = 10;
+            emptyCell.textContent = "No students found.";
+            emptyRow.appendChild(emptyCell);
+            table.appendChild(emptyRow);
+            return;
+        }
 
         data.forEach(student => {
 
             const row = document.createElement("tr");
 
             const values = [
-                student.roll_number,
                 `${student.first_name} ${student.last_name}`,
+                student.roll_number,
                 student.email,
                 student.phone_number,
                 student.department_name,
@@ -101,7 +121,7 @@ async function loadStudents() {
             const edit = document.createElement("a");
 
             edit.href = `/students/${student.id}/`;
-            edit.textContent = "Edit";
+            edit.textContent = "View profile";
 
             actions.appendChild(edit);
 
@@ -123,9 +143,18 @@ async function loadStudents() {
 
     } catch (error) {
 
+        table.replaceChildren();
+
+        const errorRow = document.createElement("tr");
+        const errorCell = document.createElement("td");
+        errorCell.colSpan = 10;
+        errorCell.textContent = "Unable to load students.";
+        errorRow.appendChild(errorCell);
+        table.appendChild(errorRow);
+
         showMessage(
             "studentMessage",
-            "Unable to load students.",
+            "Unable to load students. Check the API connection and try again.",
             false
         );
 
@@ -148,15 +177,11 @@ async function deleteStudent(id) {
             "Student deleted successfully."
         );
 
-        loadStudents();
+        await loadStudents();
 
     } catch (error) {
 
-        showMessage(
-            "studentMessage",
-            "Unable to delete student.",
-            false
-        );
+        showErrors("studentMessage", error);
 
     }
 }

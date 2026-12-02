@@ -8,8 +8,9 @@
 
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
+    <meta name="api-base-url" content="{{ API_BASE_URL }}">
 
-    <title>Student Management System</title>
+    <title>{% block title %}Campus overview{% endblock %} · EduManage</title>
 
     <link rel="stylesheet"
           href="{% static 'css/style.css' %}">
@@ -21,23 +22,49 @@
 
         <aside class="sidebar">
 
-            <h2>EduManage</h2>
-
-            <p>Administration Portal</p>
-
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">EM</span>
+                <div>
+                    <h1>EduManage</h1>
+                    <p>Campus management</p>
+                </div>
+            </div>
+            <p class="sidebar-label">Workspace</p>
             <nav>
 
-                <a href="/">Dashboard</a>
+                <a href="/"
+                   {% if request.path == "/" %}class="active" aria-current="page"{% endif %}>
+                    <span class="nav-icon" aria-hidden="true">01</span> Overview
+                </a>
 
-                <a href="/departments/">Departments</a>
+                <a href="/departments/"
+                   {% if request.path|slice:":13" == "/departments/" %}class="active" aria-current="page"{% endif %}>
+                    <span class="nav-icon" aria-hidden="true">02</span> Departments
+                </a>
 
-                <a href="/students/">Students</a>
+                <a href="/students/"
+                   {% if request.path|slice:":10" == "/students/" %}class="active" aria-current="page"{% endif %}>
+                    <span class="nav-icon" aria-hidden="true">03</span> Students
+                </a>
 
-                <a href="/students/add/">Register Student</a>
+                <p class="sidebar-label">Quick actions</p>
 
-                <a href="/departments/add/">Add Department</a>
+                <a href="/students/add/"
+                   {% if request.path == "/students/add/" %}class="active" aria-current="page"{% endif %}>
+                    <span class="nav-icon" aria-hidden="true">+</span> Add a student
+                </a>
+
+                <a href="/departments/add/"
+                   {% if request.path == "/departments/add/" %}class="active" aria-current="page"{% endif %}>
+                    <span class="nav-icon" aria-hidden="true">+</span> Add a department
+                </a>
 
             </nav>
+
+            <div class="sidebar-note">
+                <strong>Your campus, at a glance</strong>
+                Keep student and department details clear and up to date.
+            </div>
 
         </aside>
 
@@ -45,7 +72,11 @@
         <main class="main-content">
 
             <header class="topbar">
-                <h2>Student & Department Management</h2>
+                <div>
+                    <p class="topbar-title">Student &amp; Department Management</p>
+                    <p class="topbar-caption">A clear view of your campus</p>
+                </div>
+                <div class="topbar-mark"><span class="online-dot"></span> Campus workspace</div>
             </header>
 
             <section class="content">

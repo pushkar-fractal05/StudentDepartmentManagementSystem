@@ -5,10 +5,12 @@ const studentForm = document.getElementById(
 
 async function loadActiveDepartments() {
 
+    showMessage("departmentNotice", "Loading active departments...");
+
     try {
 
-        const departments = await apiRequest(
-            "/departments/?is_active=true"
+        const departments = getListResults(
+            await apiRequest("/departments/?is_active=true")
         );
 
         const dropdown = document.getElementById(
@@ -25,12 +27,13 @@ async function loadActiveDepartments() {
             dropdown.appendChild(option);
 
         });
+        showMessage("departmentNotice", "");
 
     } catch (error) {
 
         showMessage(
             "departmentNotice",
-            "Unable to load departments.",
+            "Unable to load departments. Check the API connection and try again.",
             false
         );
 
@@ -41,6 +44,8 @@ async function loadActiveDepartments() {
 async function loadStudentForEdit() {
 
     if (!STUDENT_ID) return;
+
+    showMessage("formMessage", "Loading student information...");
 
     try {
 
@@ -95,6 +100,7 @@ async function loadStudentForEdit() {
             dropdown.value = student.department;
 
         }
+        clearFormErrors("formMessage");
 
     } catch (error) {
 
@@ -111,6 +117,14 @@ async function loadStudentForEdit() {
 studentForm.addEventListener("submit", async function(event) {
 
     event.preventDefault();
+    clearFormErrors("formMessage");
+
+    const submitButton = studentForm.querySelector(
+        'button[type="submit"]'
+    );
+    const originalButtonText = submitButton.textContent;
+    submitButton.disabled = true;
+    submitButton.textContent = "Saving...";
 
     const formData = new FormData(studentForm);
 
@@ -134,12 +148,19 @@ studentForm.addEventListener("submit", async function(event) {
         );
 
         setTimeout(() => {
-            window.location.href = "/students/";
+            window.location.href = STUDENT_ID
+                ? `/students/${STUDENT_ID}/`
+                : "/students/";
         }, 1000);
 
     } catch (error) {
 
         showErrors("formMessage", error);
+
+    } finally {
+
+        submitButton.disabled = false;
+        submitButton.textContent = originalButtonText;
 
     }
 
@@ -147,6 +168,18 @@ studentForm.addEventListener("submit", async function(event) {
 
 
 document.addEventListener("DOMContentLoaded", async () => {
+
+    const today = new Date();
+    const latestBirthDate = new Date(
+        today.getFullYear() - 16,
+        today.getMonth(),
+        today.getDate()
+    );
+
+    document.getElementById("dateOfBirth").max =
+        dateInputValue(latestBirthDate);
+    document.getElementById("admissionDate").max =
+        dateInputValue(today);
 
     await loadActiveDepartments();
 

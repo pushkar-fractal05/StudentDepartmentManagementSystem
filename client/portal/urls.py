@@ -42,4 +42,10 @@ urlpatterns = [
         name='student_profile'
     ),
 
+    path(
+        'students/<int:student_id>/edit/',
+        views.student_form,
+        name='edit_student'
+    ),
+
 ]

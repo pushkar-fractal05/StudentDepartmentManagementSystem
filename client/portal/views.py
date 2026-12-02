@@ -21,13 +21,17 @@ def students(request):
     return render(request, 'students.html')
 
 
-def student_form(request):
-    return render(request, 'student_form.html')
+def student_form(request, student_id=None):
+    return render(
+        request,
+        'student_form.html',
+        {'student_id': student_id}
+    )
 
 
 def student_profile(request, student_id):
     return render(
         request,
-        'student_form.html',
+        'student_profile.html',
         {'student_id': student_id}
     )

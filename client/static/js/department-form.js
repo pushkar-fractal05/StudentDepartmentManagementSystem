@@ -7,6 +7,8 @@ async function loadDepartmentForEdit() {
 
     if (!DEPARTMENT_ID) return;
 
+    showMessage("formMessage", "Loading department...");
+
     try {
 
         const department = await apiRequest(
@@ -28,6 +30,7 @@ async function loadDepartmentForEdit() {
         document.getElementById(
             "departmentHeading"
         ).textContent = "Edit Department";
+        clearFormErrors("formMessage");
 
     } catch (error) {
 
@@ -44,6 +47,14 @@ async function loadDepartmentForEdit() {
 departmentForm.addEventListener("submit", async function(event) {
 
     event.preventDefault();
+    clearFormErrors("formMessage");
+
+    const submitButton = departmentForm.querySelector(
+        'button[type="submit"]'
+    );
+    const originalButtonText = submitButton.textContent;
+    submitButton.disabled = true;
+    submitButton.textContent = "Saving...";
 
     const formData = new FormData(departmentForm);
 
@@ -74,6 +85,11 @@ departmentForm.addEventListener("submit", async function(event) {
 
         showErrors("formMessage", error);
 
+    } finally {
+
+        submitButton.disabled = false;
+        submitButton.textContent = originalButtonText;
+
     }
 
 });
@@ -81,5 +97,9 @@ departmentForm.addEventListener("submit", async function(event) {
 
 document.addEventListener(
     "DOMContentLoaded",
-    loadDepartmentForEdit
+    () => {
+        document.getElementById("establishedDate").max =
+            dateInputValue(new Date());
+        loadDepartmentForEdit();
+    }
 );
