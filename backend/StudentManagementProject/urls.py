@@ -1,3 +1,5 @@
+"""URL configuration for backend API endpoints."""
+
 from django.contrib import admin
 from django.urls import path, include
 
