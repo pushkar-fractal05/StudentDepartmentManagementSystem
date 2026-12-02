@@ -7,6 +7,9 @@ from django.db.models import Count
 from .models import Department
 from .serializers import DepartmentSerializer
 
+from django.db.models import ProtectedError
+from rest_framework.exceptions import ValidationError
+
 
 class DepartmentViewSet(viewsets.ModelViewSet):
 
@@ -48,3 +51,13 @@ class DepartmentViewSet(viewsets.ModelViewSet):
         )
 
         return Response(serializer.data)
+    
+    def perform_destroy(self, instance):
+
+        try:
+            instance.delete()
+
+        except ProtectedError:
+            raise ValidationError({
+                "error": "This department cannot be deleted because students are assigned to it."
+            })
